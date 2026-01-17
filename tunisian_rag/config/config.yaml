@@ -1,0 +1,78 @@
+# =============================================================================
+# Tunisian Heritage RAG System - Configuration
+# =============================================================================
+
+# Data paths
+data:
+  raw_data_path: "../revolution_data"
+  processed_data_path: "./outputs/processed"
+  vector_db_path: "./outputs/vector_db"
+
+# Embedding configuration
+embeddings:
+  model_name: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+  dimension: 384
+  batch_size: 32
+  device: "cuda"  # "cuda" or "cpu"
+  normalize: true
+
+# Chunking configuration
+chunking:
+  strategy: "semantic"  # "fixed", "semantic", "paragraph"
+  chunk_size: 512  # tokens
+  chunk_overlap: 50  # tokens
+  min_chunk_size: 100
+  max_chunk_size: 1000
+
+# Vector database configuration
+vectordb:
+  type: "chromadb"
+  collection_name: "tunisian_revolution"
+  distance_metric: "cosine"  # "cosine", "l2", "ip"
+  persist_directory: "./outputs/vector_db"
+
+# Retrieval configuration
+retrieval:
+  top_k: 5
+  rerank_top_k: 10  # Fetch more, then rerank
+  similarity_threshold: 0.3
+  enable_reranking: true
+  enable_language_filter: true
+
+# LLM configuration
+llm:
+  provider: "lmstudio"  # "lmstudio", "ollama", "openai"
+  model_name: "saka-14b-i1"  # Model loaded in LM Studio
+  base_url: "http://localhost:1234/v1"
+  temperature: 0.7
+  max_tokens: 2048
+  context_window: 4096
+
+# Intent classification
+intent:
+  categories:
+    - "factual_question"      # Who, what, when, where questions
+    - "explanation"           # Why, how questions
+    - "comparison"            # Compare X and Y
+    - "timeline"              # Chronological questions
+    - "opinion"               # Opinion-based (should refuse)
+    - "off_topic"             # Not related to dataset
+
+# Languages supported
+languages:
+  supported: ["ar", "fr", "en"]
+  default: "en"
+  detection_enabled: true
+
+# Logging
+logging:
+  level: "INFO"
+  file: "./outputs/logs/rag_system.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Performance
+performance:
+  use_gpu: true
+  batch_processing: true
+  cache_embeddings: true
+  max_workers: 4
